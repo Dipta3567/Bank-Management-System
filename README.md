@@ -29,8 +29,8 @@ Customers can open accounts, deposit, withdraw, transfer money, take and repay l
 The fastest way to try the app, without installing MySQL. For the full MySQL setup, see [Getting started](#getting-started).
 
 ```bash
-git clone https://github.com/Dipta3567/Bank-Management-System.git bank-management-django
-cd bank-management-django
+git clone https://github.com/Dipta3567/Bank-Management-System.git
+cd Bank-Management-System
 python -m venv venv
 venv\Scripts\activate            # macOS / Linux: source venv/bin/activate
 pip install -r requirements.txt
@@ -90,8 +90,8 @@ Open <http://127.0.0.1:8000>. Sign in as admin `admin@example.com` / `admin123`,
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Dipta3567/Bank-Management-System.git bank-management-django
-cd bank-management-django
+git clone https://github.com/Dipta3567/Bank-Management-System.git
+cd Bank-Management-System
 python -m venv venv
 ```
 
