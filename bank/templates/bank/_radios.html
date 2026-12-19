@@ -1,0 +1,9 @@
+{# Radio buttons drawn as a segmented control, like the other apps. #}
+<fieldset class="field{% if field.errors %} has-error{% endif %}{% if wide %} wide{% endif %}">
+  <legend>{{ field.label }}</legend>
+  <div class="segmented">
+    {% for radio in field %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+  </div>
+  {% if hint %}<p class="help">{{ hint }}</p>{% endif %}
+  {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+</fieldset>

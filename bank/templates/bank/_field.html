@@ -1,0 +1,7 @@
+{# One form field: label, box, help and errors. Use: {% include "bank/_field.html" with field=form.amount %} #}
+<div class="field{% if field.errors %} has-error{% endif %}{% if wide %} wide{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+  {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+</div>

@@ -1,0 +1,49 @@
+{% extends "bank/base.html" %}
+{% block content %}
+<section aria-labelledby="homeTitle">
+  <h2 id="homeTitle" class="screen-title">Welcome to {{ bank.name }} Bank</h2>
+  {# The old main menu: 1. Admin Panel  2. Customer Panel  3. Exit #}
+  <div class="choice-grid">
+    <a class="choice" href="{% url 'bank:customer' %}">
+      <span class="choice-icon" aria-hidden="true">👤</span>
+      <span class="choice-title">Customer panel</span>
+      <span class="choice-text">Sign in or open an account. Deposit, withdraw, send money, take a loan and see your history.</span>
+    </a>
+    <a class="choice" href="{% url 'bank:admin' %}">
+      <span class="choice-icon" aria-hidden="true">🏦</span>
+      <span class="choice-title">Admin panel</span>
+      <span class="choice-text">Open and delete customer accounts, see the bank's totals, and switch loans and withdrawals on or off.</span>
+    </a>
+  </div>
+
+  {% if needs_first_admin %}
+    <div class="card">
+      <div class="card-head"><h2>This bank has no admin yet</h2></div>
+      <p class="help">Create the first admin to run the bank. After that, only admins can add admins.
+        Or fill the bank with demo data by running <code class="mono">python manage.py seed_demo</code>.</p>
+      <div class="row-buttons"><a class="btn primary" href="{% url 'bank:first_admin' %}">Create the first admin</a></div>
+    </div>
+  {% endif %}
+
+  {% if demo_ready %}
+    <div class="card demo-card">
+      <div class="card-head">
+        <h2>Try it with the demo accounts</h2>
+        <p class="sub">Made-up people, for practice</p>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <p class="demo-label">Admin</p>
+          <p class="mono">{{ demo.admin_email }}<br><span class="muted">password</span> {{ demo.admin_password }}</p>
+        </div>
+        <div>
+          <p class="demo-label">Customers</p>
+          <p class="mono">{{ demo.customer_emails|join:", " }}</p>
+          <p class="mono"><span class="muted">password for all</span> {{ demo.customer_password }}</p>
+        </div>
+      </div>
+      <p class="help">To put the demo bank back as it was, run <code class="mono">python manage.py seed_demo --reset</code>.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

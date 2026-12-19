@@ -1,0 +1,10 @@
+{# The fields of CustomerForm or AdminForm, in a two-column grid. #}
+<div class="form-grid">
+  {% include "bank/_field.html" with field=form.name %}
+  {% include "bank/_field.html" with field=form.email %}
+  {% include "bank/_field.html" with field=form.phone %}
+  {% include "bank/_field.html" with field=form.address %}
+  {% if form.account_type %}{% include "bank/_radios.html" with field=form.account_type wide=True %}{% endif %}
+  {% include "bank/_field.html" with field=form.password1 %}
+  {% include "bank/_field.html" with field=form.password2 %}
+</div>

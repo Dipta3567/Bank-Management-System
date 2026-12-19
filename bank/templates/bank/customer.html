@@ -1,0 +1,101 @@
+{% extends "bank/base.html" %}
+{% load bank_extras %}
+{% block title %}{{ customer.name }} · {{ bank.name }} Bank{% endblock %}
+{% block content %}
+<section>
+  {# Python: check_balance() #}
+  <div class="card summary">
+    <div class="summary-top">
+      <div>
+        <p class="sub">Welcome to {{ bank.name }} Bank</p>
+        <h2>{{ customer.name }}</h2>
+        <p class="acct-line">
+          <span class="mono">{{ customer.account }}</span>
+          <span class="badge">{{ customer.get_account_type_display }}</span>
+        </p>
+      </div>
+      <div class="balance-box">
+        <p class="sub">Balance</p>
+        <p class="big">{{ customer.balance|tk }}</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Loan owed</dt><dd>{{ customer.loan|tk }}</dd></div>
+      <div><dt>Loans left</dt><dd>{{ customer.loan_count }} of {{ rules.loans }}</dd></div>
+      <div><dt>You can borrow now</dt><dd>{% if loan_block %}0 Tk{% else %}{{ max_loan|tk }}{% endif %}</dd></div>
+    </dl>
+    {% for notice in notices %}<p class="msg warn">{{ notice }}</p>{% endfor %}
+  </div>
+
+  {# The old user_system() menu, as tabs. Each tab is a link: ?tab=deposit and so on. #}
+  <div class="card action-card">
+    <nav class="tabs" aria-label="What would you like to do?">
+      {% for key, label in tabs %}
+        <a class="tab" href="?tab={{ key }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+
+    <form method="post" class="stack action-form" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="{{ tab }}">
+      {% if tab == "deposit" %}
+        <p class="help">Put money into your account.</p>
+      {% elif tab == "withdraw" %}
+        <p class="help">Take cash out. You can withdraw up to {{ customer.balance|tk }}.</p>
+      {% elif tab == "transfer" %}
+        <p class="help">Send money to another {{ bank.name }} Bank account. You'll see the receiver's name before it goes.</p>
+        {% include "bank/_field.html" with field=form.account %}
+      {% elif tab == "loan" %}
+        <p class="help">{% if loan_block %}{{ loan_block }}{% else %}You can borrow up to {{ max_loan|tk }} now: all your loans together can be up to {{ rules.multiplier }} times your own money (balance minus what you owe). You have {{ customer.loan_count }} of {{ rules.loans }} loans left.{% endif %}</p>
+      {% elif tab == "payloan" %}
+        <p class="help">{% if customer.loan %}You owe {{ customer.loan|tk }}.{% else %}You don't owe any loan.{% endif %}</p>
+        {% include "bank/_radios.html" with field=form.source hint="Cash keeps your balance the same, and anything over the loan is deposited. Money in your account comes out of your balance." %}
+      {% endif %}
+
+      {% include "bank/_form_errors.html" %}
+      <div class="field{% if form.amount.errors %} has-error{% endif %}">
+        <label for="{{ form.amount.id_for_label }}">{{ form.amount.label }}</label>
+        <div class="pin-row">
+          {{ form.amount }}
+          <button type="submit" class="btn primary">{% for key, label in tabs %}{% if key == tab %}{{ label }}{% endif %}{% endfor %}</button>
+        </div>
+        <p class="help">Whole Taka, commas allowed. Up to {{ rules.max }} at a time.</p>
+        {% for error in form.amount.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      </div>
+    </form>
+  </div>
+
+  {# Python: check_transaction(bank) printed six lists; here one table, newest first. #}
+  <div class="card" id="history">
+    <div class="card-head">
+      <h2>Transaction history</h2>
+      <button type="button" class="btn small" onclick="window.print()">Print statement</button>
+    </div>
+    <nav class="segmented filter" aria-label="Show">
+      <a href="?tab={{ tab }}#history" class="seg-link" {% if not show %}aria-current="true"{% endif %}><span>All</span></a>
+      {% for key, label in kinds %}
+        <a href="?tab={{ tab }}&amp;show={{ key }}#history" class="seg-link" {% if key == show %}aria-current="true"{% endif %}><span>{{ label }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="table-wrap">
+      <table class="history">
+        <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Other account</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Balance after</th></tr></thead>
+        <tbody>
+          {% for t in history %}
+            <tr>
+              <td>{{ t.date|date:"j M Y, g:i A" }}</td>
+              <td><span class="type-dot {{ t.kind }}" aria-hidden="true"></span>{{ t.get_kind_display }}</td>
+              <td class="mono">{{ t.other_account|default:"—" }}</td>
+              <td class="num {% if t.is_money_in %}amt-in{% else %}amt-out{% endif %}">{% if t.is_money_in %}+{% else %}−{% endif %}{{ t.amount|tk }}</td>
+              <td class="num">{{ t.balance_after|tk }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="empty">No transactions{% if show %} of this kind{% endif %} yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="stamp">Statement for {{ customer.name }}, account {{ customer.account }}, printed {% now "j M Y, g:i A" %}.</p>
+  </div>
+</section>
+{% endblock %}

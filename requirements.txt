@@ -1,0 +1,7 @@
+# Install with:  pip install -r requirements.txt
+Django>=5.2,<6.0
+# PyMySQL: a MySQL driver written in pure Python (no C compiler needed on Windows).
+# [rsa] adds "cryptography", which MySQL 8's default login method needs.
+PyMySQL[rsa]>=1.1
+# Reads the .env file into settings.
+python-dotenv>=1.0

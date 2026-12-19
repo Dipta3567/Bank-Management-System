@@ -1,0 +1,43 @@
+{% extends "bank/base.html" %}
+{% block title %}{% if role == "customer" %}Customer{% else %}Admin{% endif %} panel · {{ bank.name }} Bank{% endblock %}
+{% block content %}
+<section class="card auth">
+  <a class="btn ghost small back" href="{% url 'bank:home' %}">← Back</a>
+  <h2>{% if role == "customer" %}Customer panel{% else %}Admin panel{% endif %}</h2>
+
+  {% if role == "customer" %}
+    {# Tabs are plain links here: ?tab=signin or ?tab=signup #}
+    <nav class="tabs" aria-label="Sign in or open an account">
+      <a class="tab" href="?tab=signin" {% if tab == "signin" %}aria-current="page"{% endif %}>Sign in</a>
+      <a class="tab" href="?tab=signup" {% if tab == "signup" %}aria-current="page"{% endif %}>Open an account</a>
+    </nav>
+  {% endif %}
+
+  {% if tab == "signup" and signup_form %}
+    <p class="help">Open a {{ bank.name }} Bank account. You'll see your 10-digit account number straight away.</p>
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="signup">
+      {% include "bank/_form_errors.html" with form=signup_form %}
+      {% include "bank/_person_fields.html" with form=signup_form %}
+      <div class="row-buttons"><button type="submit" class="btn primary">Open the account</button></div>
+    </form>
+  {% else %}
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="signin">
+      {% include "bank/_form_errors.html" with form=signin_form %}
+      {% include "bank/_field.html" with field=signin_form.email %}
+      {% include "bank/_field.html" with field=signin_form.password %}
+      <div class="row-buttons"><button type="submit" class="btn primary">Sign in</button></div>
+    </form>
+    {% if role == "admin" %}
+      {% if needs_first_admin %}
+        <p class="help">This bank has no admin yet. <a class="linkish" href="{% url 'bank:first_admin' %}">Create the first admin</a>.</p>
+      {% else %}
+        <p class="help">New admins are added by an existing admin, from the Admins tab.</p>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ bank.name }} Bank{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1c3d'/%3E%3Cpath d='M5 12 16 5l11 7z' fill='%238b6cff'/%3E%3Cpath d='M8 14v9M13 14v9M19 14v9M24 14v9' stroke='%233dd68c' stroke-width='2.6'/%3E%3Cpath d='M5 26h22' stroke='%238b6cff' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{% static 'bank/styles.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the bank</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="logo" href="{% url 'bank:home' %}" aria-label="Home">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M5 15 20 6l15 9z" class="lg-roof"></path>
+          <path d="M10 18v12M17 18v12M23 18v12M30 18v12" class="lg-col"></path>
+          <path d="M6 34h28" class="lg-base"></path>
+        </svg>
+      </a>
+      <div class="head-text">
+        <h1>{{ bank.name }} Bank</h1>
+        <p class="lede">Open an account, move money and borrow as a customer, or run the whole bank as an admin. A practice bank built with Django and MySQL: no real money.</p>
+      </div>
+      <div class="head-tools">
+        {% if user.is_authenticated %}
+          <form class="who" method="post" action="{% url 'bank:sign_out' %}">
+            {% csrf_token %}
+            <span class="who-name">
+              <span class="role-tag">{% if me_admin %}Admin{% elif me_customer %}Customer{% else %}Site user{% endif %}</span>
+              <strong>{% if me_admin %}{{ me_admin.name }}{% elif me_customer %}{{ me_customer.name }}{% else %}{{ user.get_username }}{% endif %}</strong>
+            </span>
+            <button type="submit" class="btn" title="Sign out (the old Exit option)">Sign out</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="notice" role="note"><strong>Practice bank.</strong> Nothing here is real money. Use made-up details when you open accounts.</p>
+
+    {% if messages %}
+      <div class="flash-list" role="status">
+        {% for message in messages %}
+          <p class="msg {% if message.tags == 'success' %}ok{% elif message.tags == 'error' %}bad{% else %}warn{% endif %}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-foot wrap">
+    Rebuilt with Django and MySQL from a Python console Bank Management System.
+  </footer>
+</body>
+</html>

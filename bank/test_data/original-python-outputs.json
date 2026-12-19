@@ -1,0 +1,1192 @@
+{
+ "deposit_withdraw": [
+  {
+   "step": [
+    0,
+    "deposit",
+    500
+   ],
+   "printed": "500 have been deposit successfully.\nTotal Balance : 500",
+   "customers": [
+    {
+     "balance": 500,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "withdraw",
+    200
+   ],
+   "printed": "200 withdraw successfull.\nCurrent Balance = 300",
+   "customers": [
+    {
+     "balance": 300,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [
+      200
+     ],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "withdraw",
+    1000
+   ],
+   "printed": "Withdrawal amount exceeded",
+   "customers": [
+    {
+     "balance": 300,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [
+      200
+     ],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "withdraw",
+    300
+   ],
+   "printed": "300 withdraw successfull.\nCurrent Balance = 0",
+   "customers": [
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [
+      200,
+      300
+     ],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "withdraw",
+    1
+   ],
+   "printed": "C0 has 0 balance\nWithdrawal amount exceeded",
+   "customers": [
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [
+      200,
+      300
+     ],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "transfer": [
+  {
+   "step": [
+    0,
+    "deposit",
+    1000
+   ],
+   "printed": "1000 have been deposit successfully.\nTotal Balance : 1000",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "transfer",
+    400,
+    1
+   ],
+   "printed": "400 has been transfered to this account 308246281\n\nCurrent Balance = 600",
+   "customers": [
+    {
+     "balance": 600,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [
+      400
+     ],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 400,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [
+      400
+     ],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "transfer",
+    5000,
+    1
+   ],
+   "printed": "Transfer amount exceeded the balance\n\nCurrent Balance = 600",
+   "customers": [
+    {
+     "balance": 600,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [
+      400
+     ],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 400,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [
+      400
+     ],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "transfer",
+    100,
+    "missing"
+   ],
+   "printed": "Account does not exist",
+   "customers": [
+    {
+     "balance": 600,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [
+      400
+     ],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 400,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [
+      400
+     ],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    1,
+    "transfer",
+    400,
+    0
+   ],
+   "printed": "400 has been transfered to this account 6091390996\n\nCurrent Balance = 0",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [
+      400
+     ],
+     "transfer_in": [
+      400
+     ],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [
+      400
+     ],
+     "transfer_in": [
+      400
+     ],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "first_loan_limit": [
+  {
+   "step": [
+    0,
+    "deposit",
+    1000
+   ],
+   "printed": "1000 have been deposit successfully.\nTotal Balance : 1000",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    2001
+   ],
+   "printed": "You have apply for huge amount of loan which is greater than your maximum allowed loan amount for this account",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    2000
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 3000",
+   "customers": [
+    {
+     "balance": 3000,
+     "owed": 2000,
+     "loanCount": 1,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "loan_on_loan": [
+  {
+   "step": [
+    0,
+    "deposit",
+    1000
+   ],
+   "printed": "1000 have been deposit successfully.\nTotal Balance : 1000",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    2000
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 3000",
+   "customers": [
+    {
+     "balance": 3000,
+     "owed": 2000,
+     "loanCount": 1,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    6000
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 0\n\nCurrent Balance = 9000",
+   "customers": [
+    {
+     "balance": 9000,
+     "owed": 8000,
+     "loanCount": 0,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000,
+      6000
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "two_loans_max": [
+  {
+   "step": [
+    0,
+    "deposit",
+    10000
+   ],
+   "printed": "10000 have been deposit successfully.\nTotal Balance : 10000",
+   "customers": [
+    {
+     "balance": 10000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      10000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    100
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 10100",
+   "customers": [
+    {
+     "balance": 10100,
+     "owed": 100,
+     "loanCount": 1,
+     "deposit": [
+      10000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      100
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    100
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 0\n\nCurrent Balance = 10200",
+   "customers": [
+    {
+     "balance": 10200,
+     "owed": 200,
+     "loanCount": 0,
+     "deposit": [
+      10000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      100,
+      100
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    100
+   ],
+   "printed": "C0 have to pay the previous loan amount to get new loan",
+   "customers": [
+    {
+     "balance": 10200,
+     "owed": 200,
+     "loanCount": 0,
+     "deposit": [
+      10000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      100,
+      100
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "pay_partial_then_over": [
+  {
+   "step": [
+    0,
+    "deposit",
+    1000
+   ],
+   "printed": "1000 have been deposit successfully.\nTotal Balance : 1000",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    2000
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 3000",
+   "customers": [
+    {
+     "balance": 3000,
+     "owed": 2000,
+     "loanCount": 1,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "paycash",
+    500
+   ],
+   "printed": "Congratulation for paying 500 for your loan\nRemaining Loan balance : 1500\n\nCurrent Balance = 3000",
+   "customers": [
+    {
+     "balance": 3000,
+     "owed": 1500,
+     "loanCount": 1,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000
+     ],
+     "loan_payment": [
+      500
+     ]
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "paycash",
+    2000
+   ],
+   "printed": "Congratulation for paying all of your loan and you have paid extra amount which has been deposit in your account\n\n500 has been deposied in your account",
+   "customers": [
+    {
+     "balance": 3500,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000,
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000
+     ],
+     "loan_payment": [
+      500,
+      1500
+     ]
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    100
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 3600",
+   "customers": [
+    {
+     "balance": 3600,
+     "owed": 100,
+     "loanCount": 1,
+     "deposit": [
+      1000,
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      2000,
+      100
+     ],
+     "loan_payment": [
+      500,
+      1500
+     ]
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "pay_exact": [
+  {
+   "step": [
+    0,
+    "deposit",
+    500
+   ],
+   "printed": "500 have been deposit successfully.\nTotal Balance : 500",
+   "customers": [
+    {
+     "balance": 500,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loan",
+    1000
+   ],
+   "printed": "Loan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 1500",
+   "customers": [
+    {
+     "balance": 1500,
+     "owed": 1000,
+     "loanCount": 1,
+     "deposit": [
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      1000
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "paycash",
+    1000
+   ],
+   "printed": "Congratulation for paying all of your loan\n\n\nCurrent Balance = 1500",
+   "customers": [
+    {
+     "balance": 1500,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      500
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      1000
+     ],
+     "loan_payment": [
+      1000
+     ]
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "loan_with_zero_balance": [
+  {
+   "step": [
+    0,
+    "loan",
+    1
+   ],
+   "printed": "You have apply for huge amount of loan which is greater than your maximum allowed loan amount for this account",
+   "customers": [
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "loan_permission_off": [
+  {
+   "step": [
+    0,
+    "deposit",
+    1000
+   ],
+   "printed": "1000 have been deposit successfully.\nTotal Balance : 1000",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "setLoanPermissionOff"
+   ],
+   "printed": "",
+   "customers": [
+    {
+     "balance": 1000,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  },
+  {
+   "step": [
+    0,
+    "loanDirect",
+    500
+   ],
+   "printed": "Loan application Rejected!!!\nFor Further inquery contact Bank\n\nLoan application Accecpted\nLoan Limit : 1\n\nCurrent Balance = 1500",
+   "customers": [
+    {
+     "balance": 1500,
+     "owed": 500,
+     "loanCount": 1,
+     "deposit": [
+      1000
+     ],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [
+      500
+     ],
+     "loan_payment": []
+    },
+    {
+     "balance": 0,
+     "owed": 0,
+     "loanCount": 2,
+     "deposit": [],
+     "withdraw": [],
+     "transfer_out": [],
+     "transfer_in": [],
+     "loan": [],
+     "loan_payment": []
+    }
+   ]
+  }
+ ],
+ "_bank": {
+  "totalBalance": 10500,
+  "totalLoan": 4500,
+  "duplicateEmailAdded": true,
+  "duplicateCanLogin": false
+ },
+ "_accounts": {
+  "made": 2000,
+  "shorterThan10Digits": 191,
+  "example": 954611139
+ }
+}

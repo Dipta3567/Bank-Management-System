@@ -1,0 +1,18 @@
+{% extends "bank/base.html" %}
+{% load bank_extras %}
+{% block title %}Delete an account · {{ bank.name }} Bank{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h2>Delete the account of {{ customer.name }}?</h2>
+  <p>Account <span class="mono">{{ customer.account }}</span>, {{ customer.user.email }}. This can't be undone: the customer, their sign-in and their history are removed.</p>
+  {% if customer.balance or customer.loan %}
+    <p class="msg warn">{% if customer.balance %}This account still holds {{ customer.balance|tk }}.{% endif %}
+      {% if customer.loan %}This customer still owes {{ customer.loan|tk }} in loans.{% endif %}</p>
+  {% endif %}
+  <form method="post" class="row-buttons">
+    {% csrf_token %}
+    <button type="submit" class="btn danger-solid">Yes, delete it</button>
+    <a class="btn" href="{% url 'bank:admin_dashboard' %}?tab=customers">Cancel</a>
+  </form>
+</section>
+{% endblock %}

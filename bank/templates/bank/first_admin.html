@@ -1,0 +1,15 @@
+{% extends "bank/base.html" %}
+{% block title %}First admin · {{ bank.name }} Bank{% endblock %}
+{% block content %}
+<section class="card auth">
+  <a class="btn ghost small back" href="{% url 'bank:home' %}">← Back</a>
+  <h2>Create the first admin</h2>
+  <p class="help">The bank has no admin yet, so you can create one here. Once it exists, this page closes and admins add other admins from the admin panel.</p>
+  <form method="post" class="stack" novalidate>
+    {% csrf_token %}
+    {% include "bank/_form_errors.html" %}
+    {% include "bank/_person_fields.html" %}
+    <div class="row-buttons"><button type="submit" class="btn primary">Create the admin</button></div>
+  </form>
+</section>
+{% endblock %}

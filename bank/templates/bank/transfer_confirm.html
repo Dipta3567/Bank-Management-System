@@ -1,0 +1,22 @@
+{% extends "bank/base.html" %}
+{% load bank_extras %}
+{% block title %}Check the transfer · {{ bank.name }} Bank{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h2>Send {{ amount|tk }} to {{ receiver.name }}?</h2>
+  <dl class="facts">
+    <div><dt>Receiver</dt><dd>{{ receiver.name }}</dd></div>
+    <div><dt>Account</dt><dd class="mono">{{ receiver.account }}</dd></div>
+    <div><dt>Your balance after</dt><dd>{% if after >= 0 %}{{ after|tk }}{% else %}Not enough money (your balance is {{ customer.balance|tk }}){% endif %}</dd></div>
+  </dl>
+  <form method="post" action="{% url 'bank:customer_dashboard' %}" class="row-buttons">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="transfer">
+    <input type="hidden" name="account" value="{{ account }}">
+    <input type="hidden" name="amount" value="{{ amount }}">
+    <input type="hidden" name="confirmed" value="yes">
+    <button type="submit" class="btn primary">Send the money</button>
+    <a class="btn" href="{% url 'bank:customer_dashboard' %}?tab=transfer">Cancel</a>
+  </form>
+</section>
+{% endblock %}
